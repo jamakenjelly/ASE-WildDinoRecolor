@@ -1,0 +1,77 @@
+{
+  "WildDinoRecolor": {
+    // Master on/off switch.
+    "Enabled": true,
+
+    // Logs species, level, and the color(s) chosen for every wild spawn this
+    // plugin recolors. Off by default - a busy server spawns wild dinos
+    // constantly, so only turn this on while testing.
+    "DebugMode": false,
+
+    // When true, any wild dino that doesn't match a LevelColorOverrides band
+    // below gets each of its 6 color regions independently randomized from
+    // the Colors list. Set false to only ever apply LevelColorOverrides
+    // (and leave every other wild dino with its normal engine-rolled color).
+    "RandomizeDefault": true,
+
+    // The pool RandomizeDefault picks from - valid ARK Color IDs only
+    // (https://ark.fandom.com/wiki/Color_IDs). Do not add IDs 101-200: that
+    // range renders black/invisible on most dinos, which is exactly why
+    // this plugin exists instead of letting the engine roll from its own
+    // full ID range. Remove any of the ones below if you don't want them in
+    // the random pool - the list doesn't need to be complete.
+    "Colors": [
+      1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
+      21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40,
+      41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60,
+      61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80,
+      81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+      201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216,
+      217, 218, 219, 220, 221, 222, 223, 224, 225, 226
+    ],
+
+    // Species (substring match against the dino's full class name) that are
+    // never touched by this plugin at all - not randomized, not eligible
+    // for a LevelColorOverrides band either, no SpeciesOverrides lookup
+    // either. They keep whatever color the engine rolls natively.
+    "Blacklist": [
+      "Dodo"
+    ],
+
+    // Forces ONE flat color across all 6 regions for any wild dino whose
+    // level falls in [MinLevel, MaxLevel] - useful as an at-a-glance rarity
+    // marker (e.g. every wild level 145+ dino glows the same color). Checked
+    // in order, first matching band wins; a dino that matches no band here
+    // falls through to RandomizeDefault instead. Leave the array empty ([])
+    // to turn this feature off entirely. Respects a matching
+    // SpeciesOverrides entry's SkipRegions the same as the random default
+    // does - a protected region stays untouched by this too.
+    "LevelColorOverrides": [
+      { "MinLevel": 145, "MaxLevel": 999, "Color": 6 }
+    ],
+
+    // Per-species tweaks (substring match, first match wins), applied on
+    // top of everything above rather than instead of it:
+    //   SkipRegions - regions (0-5, Body/Face/Side/Legs/Top/Under) this
+    //                 plugin never touches for this species, whether the
+    //                 color would have come from RandomizeDefault or a
+    //                 LevelColorOverrides band. The engine's own native
+    //                 color for that region is left exactly as spawned.
+    //   Colors      - if non-empty, replaces the global Colors pool for
+    //                 this species' own non-skipped regions only.
+    //
+    // Wyverns ship with an example: their Body (region 0) IS their element
+    // (fire/lightning/poison/etc), so it's skipped entirely rather than
+    // randomized away, and their other 5 regions are restricted to a muted
+    // palette - literally the game's own native wyvern/dragon-family color
+    // IDs (WyvernPurple0/1, WyvernBlue0/1, DragonBase0/1, DragonGreen0-3)
+    // plus a few neutral dark grays - chosen so nothing clashes badly
+    // against whichever element color the body ends up being.
+    "SpeciesOverrides": {
+      "Wyvern": {
+        "SkipRegions": [0],
+        "Colors": [13, 42, 43, 45, 46, 47, 48, 49, 50, 51, 52, 56, 62, 63, 64]
+      }
+    }
+  }
+}

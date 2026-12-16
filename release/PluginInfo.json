@@ -1,0 +1,6 @@
+{
+  "FullName": "WildDinoRecolor",
+  "Description": "Recolors wild dino spawns using only valid ARK Color IDs (skips the 101-200 gap that renders black/invisible). Every region gets its own random pick by default; LevelColorOverrides can force one flat color across the whole dino for a level range instead (e.g. all wild level 145+ glow gold).",
+  "Version": 1.0,
+  "MinApiVersion": 3.56
+}
